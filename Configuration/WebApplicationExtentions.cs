@@ -51,6 +51,7 @@ public static class WebApplicationExtentions
     public static async Task<WebApplication> UseAll(this WebApplication app)
     {
         await app.InitializeAdminRole();
+        app.MapControllers();
         app.UseLocalization();
         app.UseHttpsRedirection();
         app.UseStaticFiles();

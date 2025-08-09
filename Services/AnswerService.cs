@@ -20,4 +20,12 @@ public class AnswerService(IRepository<Answer> answerRepository)
     {
         await answerRepository.UpdateRangeAsync(answers);
     }
+
+    public async Task<IEnumerable<Answer>> GetByQuestionAsync(string questionId)
+    {
+        var spec = new Specification<Answer>(a => a.Question.Id == questionId);
+        spec.AddInclude(t => t.Question);
+        var result = await answerRepository.GetBySpecificationAsync(spec);
+        return result;
+    }
 }

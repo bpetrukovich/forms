@@ -23,7 +23,8 @@ public static class ServiceCollectionExtentions
             .AddCookieConfig()
             .AddBlazor()
             .AddServices()
-            .AddSalesforceIntegration();
+            // .AddSalesforceIntegration()
+            .AddControllers();
         return services;
     }
 

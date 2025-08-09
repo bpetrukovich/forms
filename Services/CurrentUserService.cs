@@ -3,11 +3,8 @@ using Forms.Data.Entities;
 
 namespace Forms.Services;
 
-public class CurrentUserService(
-    IHttpContextAccessor httpContextAccessor,
-    UserService userService,
-    SalesforceService salesforceService
-) : ICurrentUserService
+public class CurrentUserService(IHttpContextAccessor httpContextAccessor, UserService userService)
+    : ICurrentUserService
 {
     public string? UserId => CurrentUser?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     public string? UserName => CurrentUser?.Identity?.Name;
@@ -37,13 +34,13 @@ public class CurrentUserService(
         string contactEmail
     )
     {
-        await salesforceService.CreateAccountWithContact(
-            accountName,
-            contactFirstName,
-            contactLastName,
-            contactEmail
-        );
-        await userService.SyncWithSalesforce(UserId);
+        // await salesforceService.CreateAccountWithContact(
+        //     accountName,
+        //     contactFirstName,
+        //     contactLastName,
+        //     contactEmail
+        // );
+        // await userService.SyncWithSalesforce(UserId);
     }
 
     public bool CurrentUserCanEditTemplate(Template template) =>
